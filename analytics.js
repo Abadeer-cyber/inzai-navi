@@ -38,7 +38,7 @@ status();enable();
  const POLICY='https://www.cloudflare.com/privacypolicy/';
  const DETAILS='https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/';
  const NOTICE='閲覧数・訪問数・ページ表示性能の把握と改善のため、基本計測（Cloudflare Web Analytics）を初期状態で利用します。計測用クッキーや個人を識別する追跡は使用しません。詳細解析（Google）は任意の同意制です。';
- const TRANSFER='送信先：Cloudflare, Inc.（米国）。閲覧ページのパス、参照元、端末・ブラウザ等の情報、ページ表示性能を集計します。通信時に接続元IPアドレスが処理されますが、提供元によると保存されません。当サイトは検索語・現在地・お気に入りを独自に送信しません。停止設定のみ端末内に保存します。';
+ const TRANSFER='送信先：Cloudflare, Inc.（米国）。閲覧ページのパス、参照元、端末・ブラウザ等の情報、ページ表示性能を集計します。通信時に接続元IPアドレスが処理されますが、提供元によると保存されません。基本計測が有効なページでは、参照元ヘッダーをサイトのオリジン（ドメイン等）だけに制限し、ページのパスや検索文字列をヘッダーで送信しません。当サイトは検索語・現在地・お気に入りを独自に送信しません。停止設定のみ端末内に保存します。';
  let started=false,loaded=false,failed=false,changed=false;
  function read(){try{return {ok:true,pref:localStorage.getItem(KEY),legacy:localStorage.getItem(LEGACY)}}catch{return {ok:false,pref:null,legacy:null}}}
  function signal(){return navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'}
@@ -47,7 +47,7 @@ status();enable();
  function el(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n}
  function link(text,url){const n=el('a',text);n.href=url;n.target='_blank';n.rel='noopener noreferrer';return n}
  function status(){
-  const msg=!production()?'基本計測：開発・対象外の環境では送信しません。':signal()?'基本計測：ブラウザーの追跡拒否設定により停止。':!read().ok?'基本計測：設定の保存先にアクセスできないため停止。':changed?(enabled()?'基本計測：次回読み込みから有効。':'基本計測：次回読み込みから停止。現在のページでの送信は取り消せません。'):!enabled()?'基本計測：停止中。':failed?'基本計測：通信に失敗しました。':loaded?'基本計測：計測コード読み込み済み（受信は管理画面で確認）。':started?'基本計測：読み込み中。':'基本計測：有効。';
+  const msg=!production()?'基本計測：開発・対象外の環境では送信しません。':signal()?'基本計測：ブラウザーの追跡拒否設定により停止。':!read().ok?'基本計測：設定の保存先にアクセスできないため停止。':changed?(enabled()?'基本計測：次回読み込みから有効。':'基本計測：次回読み込みから停止。現在のページでの送信は取り消せません。'):!enabled()?'基本計測：停止中。':failed?'基本計測：計測用ファイルの読み込みに失敗しました（サイトの利用に影響はありません）。':loaded?'基本計測：計測コード読み込み済み（集計の受信成功は管理画面で確認してください）。':started?'基本計測：読み込み中。':'基本計測：有効。';
   document.querySelectorAll('[data-basic-status]').forEach(n=>n.textContent=msg);
   document.querySelectorAll('[data-basic-off]').forEach(n=>n.disabled=!enabled());
   document.querySelectorAll('[data-basic-on]').forEach(n=>n.disabled=enabled()||signal()||!read().ok);
@@ -87,8 +87,29 @@ status();enable();
   if(updates){const top=document.querySelector('main h1');if(top)top.after(controls(false))}
   status();
   if(!production()||!enabled()||document.querySelector('script[data-inzai-basic-beacon]'))return;
-  const script=document.createElement('script');script.type='module';script.src=SCRIPT+'?token='+encodeURIComponent(TOKEN)+'&spa=false';script.setAttribute('data-inzai-basic-beacon','');
-  script.onload=()=>{loaded=true;status()};script.onerror=()=>{failed=true;status()};started=true;status();document.body.append(script);
+  // Cloudflare manual snippet: keep the canonical URL and site-token data attribute.
+  // Its collector may require Referer; disclose only the origin, never the path/query.
+  let ref=document.querySelector('meta[name="referrer" i]');
+  const previous=ref?ref.getAttribute('content'):null;
+  const created=!ref;
+  if(created){ref=document.createElement('meta');ref.name='referrer';}
+  ref.content='strict-origin';
+  if(created)document.head.appendChild(ref);
+  function restoreReferrer(){
+   if(created)ref.remove();
+   else if(previous===null)ref.removeAttribute('content');
+   else ref.setAttribute('content',previous);
+  }
+  const script=document.createElement('script');
+  script.type='module';
+  script.crossOrigin='anonymous';
+  script.referrerPolicy='strict-origin';
+  script.src=SCRIPT;
+  script.setAttribute('data-cf-beacon',JSON.stringify({token:TOKEN,spa:false}));
+  script.setAttribute('data-inzai-basic-beacon','');
+  script.onload=()=>{loaded=true;status()};
+  script.onerror=()=>{failed=true;restoreReferrer();status()};
+  started=true;status();document.body.append(script);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
