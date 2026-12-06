@@ -101,8 +101,9 @@ status();enable();
    else ref.setAttribute('content',previous);
   }
   const script=document.createElement('script');
-  script.type='module';
-  script.crossOrigin='anonymous';
+  // Classic script loader (Cloudflare's documented SPA-disabled snippet).
+  // Do not use a module or an explicit crossOrigin attribute for this classic script.
+  script.async=true;
   script.referrerPolicy='strict-origin';
   script.src=SCRIPT;
   script.setAttribute('data-cf-beacon',JSON.stringify({token:TOKEN,spa:false}));
