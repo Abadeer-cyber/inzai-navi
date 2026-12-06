@@ -1,6 +1,7 @@
-name: Beacon HTTP diagnostic
+name: Beacon browser diagnostic (one visit)
 on:
   pull_request:
+    types: [opened, reopened, synchronize]
     paths:
       - ".github/workflows/beacon-diagnostic.yml"
 permissions: {}
@@ -9,19 +10,46 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check published script and provider HTTP responses
+      - name: Observe one genuine browser page load and its analytics requests
         shell: bash
         run: |
-          set -u
-          echo "Published script:"
-          curl -sS -L --connect-timeout 8 --max-time 15 -D /tmp/site-headers -o /tmp/site-js https://abadeer-cyber.github.io/inzai-navi/analytics.js || true
-          if [ -f /tmp/site-headers ]; then grep -Ei '^(HTTP/|content-type:|etag:|cache-control:|last-modified:)' /tmp/site-headers || true; fi
-          if [ -f /tmp/site-js ]; then
-            if grep -Fq 'script.async=true;' /tmp/site-js; then echo 'Classic loader marker found (check other loaders too)'; fi
-            if grep -Fq 'Classic script loader (Cloudflare' /tmp/site-js; then echo 'PR7 marker found'; else echo 'PR7 marker not found'; fi
-          fi
-          echo "Cloudflare official beacon:"
-          curl -sS -L --connect-timeout 8 --max-time 15 -H 'Origin: https://abadeer-cyber.github.io' -e 'https://abadeer-cyber.github.io/' -D /tmp/beacon-headers -o /tmp/beacon-js https://static.cloudflareinsights.com/beacon.min.js || true
-          if [ -f /tmp/beacon-headers ]; then grep -Ei '^(HTTP/|content-type:|access-control-allow-origin:|cache-control:)' /tmp/beacon-headers || true; fi
-          if [ -f /tmp/beacon-js ]; then wc -c /tmp/beacon-js; fi
-          echo 'No analytics events sent. This only tests downloading the files.'
+          set -eu
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          profile="$(mktemp -d)"
+          "$browser" --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9222 --user-data-dir="$profile" about:blank >/tmp/browser.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$profile"' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:9222/json/list >/tmp/targets.json; then break; fi
+            sleep 1
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const target=JSON.parse(fs.readFileSync('/tmp/targets.json','utf8')).find(x=>x.type==='page');
+          if(!target) throw new Error('No browser page');
+          const ws=new WebSocket(target.webSocketDebuggerUrl);
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
+          let id=0;
+          const pending=new Map(), reqs=new Map(), evidence=[];
+          const classify=u=>{try{const x=new URL(u);if(x.hostname==='static.cloudflareinsights.com'&&x.pathname==='/beacon.min.js')return 'CF script';if(x.hostname.endsWith('cloudflareinsights.com')&&x.pathname.includes('/cdn-cgi/rum'))return 'CF report';if(x.hostname==='abadeer-cyber.github.io'&&x.pathname.endsWith('/analytics.js'))return 'Site script';return ''}catch{return ''}};
+          const log=(...x)=>{const s=x.join(' ');evidence.push(s);console.log(s)};
+          function call(method,params={}){return new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});}
+          ws.addEventListener('message',event=>{
+            const msg=JSON.parse(event.data),p=msg.params||{};
+            if(msg.id){const c=pending.get(msg.id);if(c){pending.delete(msg.id);msg.error?c.reject(new Error(msg.error.message)):c.resolve(msg.result)}return}
+            if(msg.method==='Network.requestWillBeSent'){const kind=classify(p.request.url);if(kind){reqs.set(p.requestId,kind);log('REQUEST',kind,p.request.method)}}
+            if(msg.method==='Network.responseReceived'){const kind=reqs.get(p.requestId)||classify(p.response.url);if(kind)log('RESPONSE',kind,p.response.status)}
+            if(msg.method==='Network.loadingFailed'&&reqs.has(p.requestId))log('FAILED',reqs.get(p.requestId),p.errorText,p.blockedReason||'',p.corsErrorStatus?.corsError||'');
+          });
+          await call('Network.enable');await call('Page.enable');await call('Runtime.enable');
+          await call('Page.navigate',{url:'https://abadeer-cyber.github.io/inzai-navi/'});
+          await sleep(12000);
+          const state=await call('Runtime.evaluate',{expression:"JSON.stringify({title:document.title,ready:document.readyState,status:[...document.querySelectorAll('[data-basic-status]')].map(x=>x.textContent),beacon:document.querySelector('script[data-inzai-basic-beacon]')?.src||null})",returnByValue:true});
+          console.log('PAGE STATE',state.result.value);
+          await call('Page.navigate',{url:'about:blank'});
+          await sleep(3500);
+          console.log('Diagnostic only: one real browser visit; no manually generated analytics POST or fake data.');
+          console.log('Observed report responses:',evidence.filter(x=>x.startsWith('RESPONSE CF report')).join(', ')||'none');
+          ws.close();
+          JS
