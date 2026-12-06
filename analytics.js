@@ -1,7 +1,7 @@
 /* 印西ナビ アクセス解析（任意）。測定IDが空なら外部解析通信なし。 */
 (function(){
 'use strict';
-const MEASUREMENT_ID = ""; // 管理者：G-から始まる測定IDに変更
+const MEASUREMENT_ID = "G-072MPT51M5";
 const key='inzai-navi-analytics-consent-v1';
 const configured=/^G-[A-Z0-9]+$/.test(MEASUREMENT_ID);let consent='unset',started=false,loaded=false;
 try{consent=localStorage.getItem(key)||'unset';}catch(e){}
