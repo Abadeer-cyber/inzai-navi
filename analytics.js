@@ -19,3 +19,11 @@ for(const b of document.querySelectorAll('[data-analytics-allow]'))b.addEventLis
 for(const b of document.querySelectorAll('[data-analytics-deny]'))b.addEventListener('click',()=>setConsent('denied'));
 status();enable();
 })();
+
+/* 印西ナビ：更新情報ページへの入口（既存のアクセス解析とは独立、同一オリジンのみ）。 */
+(function(){
+ 'use strict';
+ if(document.getElementById('daily-updates-app')||document.querySelector('script[data-daily-updates-loader]'))return;
+ if(!document.querySelector('.release100'))return;
+ const a=document.createElement('script');a.src='daily-updates.js';a.defer=true;a.setAttribute('data-daily-updates-loader','');document.head.appendChild(a);
+})();
