@@ -1,0 +1,27 @@
+name: Beacon HTTP diagnostic
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/beacon-diagnostic.yml"
+permissions: {}
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check published script and provider HTTP responses
+        shell: bash
+        run: |
+          set -u
+          echo "Published script:"
+          curl -sS -L --connect-timeout 8 --max-time 15 -D /tmp/site-headers -o /tmp/site-js https://abadeer-cyber.github.io/inzai-navi/analytics.js || true
+          if [ -f /tmp/site-headers ]; then grep -Ei '^(HTTP/|content-type:|etag:|cache-control:|last-modified:)' /tmp/site-headers || true; fi
+          if [ -f /tmp/site-js ]; then
+            if grep -Fq 'script.async=true;' /tmp/site-js; then echo 'Classic loader marker found (check other loaders too)'; fi
+            if grep -Fq 'Classic script loader (Cloudflare' /tmp/site-js; then echo 'PR7 marker found'; else echo 'PR7 marker not found'; fi
+          fi
+          echo "Cloudflare official beacon:"
+          curl -sS -L --connect-timeout 8 --max-time 15 -H 'Origin: https://abadeer-cyber.github.io' -e 'https://abadeer-cyber.github.io/' -D /tmp/beacon-headers -o /tmp/beacon-js https://static.cloudflareinsights.com/beacon.min.js || true
+          if [ -f /tmp/beacon-headers ]; then grep -Ei '^(HTTP/|content-type:|access-control-allow-origin:|cache-control:)' /tmp/beacon-headers || true; fi
+          if [ -f /tmp/beacon-js ]; then wc -c /tmp/beacon-js; fi
+          echo 'No analytics events sent. This only tests downloading the files.'
