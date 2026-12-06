@@ -28,7 +28,6 @@ status();enable();
  const a=document.createElement('script');a.src='daily-updates.js';a.defer=true;a.setAttribute('data-daily-updates-loader','');document.head.appendChild(a);
 })();
 
-
 /* 印西ナビ：クッキーを使わない基本統計（既存のGoogle解析と分離）。 */
 (function(){
  'use strict';
