@@ -1,0 +1,75 @@
+name: 布佐迂回時刻表の簡易版を下書きに追加
+on:
+  push:
+    branches: [fix/fusa-bus-detour-20261207]
+    paths: ['.github/workflows/fusa-browse-once.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.repository == 'Abadeer-cyber/inzai-navi' && github.ref == 'refs/heads/fix/fusa-bus-detour-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - name: Apply and validate the exact browse.html change
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "91fc2a5fd9c05bc9a88ad9f74b3fdf44793cbd4b"
+          test "$(git hash-object browse.html)" = "d543bdce564181b2e2dcff33b0d235d90a1b3d8f"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          repo=Path('.')
+          official='https://www.city.inzai.lg.jp/0000020868.html'
+          oldpdf='https://www.city.inzai.lg.jp/cmsfiles/contents/0000017/17347/2.1fusa.pdf'
+          label='印西市公式：布佐ルートの迂回運行・時刻表'
+          route='<details class="bus-route15"><summary>🚌 布佐ルート '
+          row=re.compile(r'<tr data-stop="([^"]+)">.*?</tr>')
+          closed=['都入口','近隣センター（ふさの風）','布佐郵便局前']
+          warning='布佐ルートは2026年4月1日から2027年3月31日まで迂回運行予定です。都入口・近隣センター（ふさの風）・布佐郵便局前には停車しません。布佐葭立には布佐駅東口の前後に停車します。'
+          link=f'<a href="{official}" rel="noopener noreferrer" target="_blank">{label}</a>'
+          notice=f'<p class="source-note"><strong>布佐ルート：迂回運行中</strong>。{warning} {link}</p>'
+          odd=[('我孫子東高校','8:04 9:59 13:09 15:04 17:04 18:59'),('布佐葭立（布佐駅東口の前）','8:05 10:00 13:10 15:05 17:05 19:00'),('布佐駅東口','8:08 10:03 13:13 15:08 17:08 19:03'),('布佐葭立（布佐駅東口の後）','8:12 10:07 13:17 15:12 17:12 19:07'),('都','8:13 10:08 13:18 15:13 17:13 19:08')]
+          even=[('都','8:59 10:54 14:04 15:59 17:57'),('布佐葭立（布佐駅東口の前）','9:00 10:55 14:05 16:00 17:58'),('布佐駅東口','9:05 11:00 14:10 16:05 18:03'),('布佐葭立（布佐駅東口の後）','9:06 11:01 14:11 16:06 18:04'),('我孫子東高校','9:07 11:02 14:12 16:07 18:05')]
+          def make(xs):
+           return ''.join(f'<tr data-stop="{name.split(chr(65288))[0]}"><th scope="row">{name}</th>'+''.join('<td>'+x+'</td>' for x in times.split())+'</tr>' for name,times in xs)
+          def patch_bus(h):
+           p=h.index(route)
+           end=h.index('<details class="bus-route15">',p+len(route))
+           f=h[p:end]
+           old_closed=len([m for m in row.finditer(f) if m[1] in closed]);assert old_closed==6,old_closed
+           for xs in [odd,even]:
+            start_name,end_name=xs[0][0],xs[-1][0]
+            pattern=r'<tr data-stop="'+start_name+r'">(?:(?!</tbody>).)*?<tr data-stop="'+end_name+r'">.*?</tr>'
+            matches=list(re.finditer(pattern,f))
+            assert len(matches)==1 and [i[1] for i in row.finditer(matches[0][0])].count('都入口')==1
+            f=f[:matches[0].start()]+make(xs)+f[matches[0].end():]
+           assert not any(m[1] in closed for m in row.finditer(f))
+           assert len([m for m in row.finditer(f) if m[1]=='布佐葭立'])==4
+           assert sum(len(ts.split()) for _,ts in odd+even)==55
+           f=f.replace('全停留所（時刻表の停留所行）','迂回時刻表・停車する全停留所',1)
+           f,n=re.subn(r'<a href="'+re.escape(oldpdf)+r'"[^>]*>公式時刻表（PDF・全停留所）</a>',link,f);assert n==1
+           h=h[:p]+f+h[end:]
+           h,n=re.subn(r'(</h3><p class="source-note">ふれあいバス：2026年2月1日改正)',lambda m:'</h3>'+notice+m[1][5:], h,count=1)
+           assert n==1 and h.count(notice)==1
+           return h
+          
+          path=repo/'browse.html'
+          s=patch_bus(path.read_bytes().decode())
+          s,count=re.subn(r'<a href="https://www.city.inzai.lg.jp/0000017347.html"[^>]*>布佐ルートの時刻表・経路（公式）</a>',link,s)
+          assert count==1
+          path.write_bytes(s.encode())
+          PY
+          test "$(git hash-object browse.html)" = "9a74bafb0f298691c1df1b119ec1a7fcf69811c5"
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- browse.html
+          git rm -- .github/workflows/fusa-browse-once.yml
+          git commit -m "布佐ルートの迂回時刻表を簡易閲覧版にも反映"
+          git push origin HEAD:refs/heads/fix/fusa-bus-detour-20261207
