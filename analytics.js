@@ -113,3 +113,6 @@ status();enable();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* 暮らし・地域ガイド入口：既存の解析とは独立。 */
+(function(){'use strict';if(!document.querySelector('.release100')||document.querySelector('script[data-local-guide-loader]'))return;const s=document.createElement('script');s.src='guide-entry.js';s.defer=true;s.setAttribute('data-local-guide-loader','');document.head.appendChild(s)})();
