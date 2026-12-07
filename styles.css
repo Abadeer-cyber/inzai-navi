@@ -351,3 +351,6 @@ header{align-items:center;margin-bottom:15px;gap:12px}
 
 /* 1.0 release layout */
 .release100{padding:12px;margin:8px 0 12px;border:1px solid #c3d9ca;background:#f0f7f2;border-radius:14px;color:#203a2f;line-height:1.5}.release100 strong{display:block;font-size:16px}.release100 p{font-size:12px;margin:6px 0 8px}.release100 a.quick{display:inline-flex;text-decoration:none;margin:3px 6px 2px 0;align-items:center;justify-content:center;min-height:40px}.release100-analytics button:disabled{opacity:.65;cursor:not-allowed}.release100-analytics [data-analytics-status]{font-weight:650}.release100-analytics button{min-height:44px}
+
+/* Fee notices must span all columns of facility cards. */
+.item > .fee54notice{grid-column:1 / -1;min-width:0;white-space:normal}
