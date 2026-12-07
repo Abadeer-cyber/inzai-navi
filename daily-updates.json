@@ -214,6 +214,51 @@
       "rightsUrl": "https://www.hokuso-railway.co.jp/sitepolicy/",
       "rightsBasis": "公式サイトのリンクは事前連絡不要。対象期間と終夜運転の有無という事実を独自記述し、時刻表・原文・画像は転載しない。",
       "checkedOn": "2026-12-08"
+    },
+    {
+      "id": "inzai-phishing-warning-20261203",
+      "category": "地域ニュース",
+      "town": "印西市",
+      "title": "マイナンバーカード更新を装う不審メールに注意",
+      "summary": "印西市が12月3日に注意喚起。デジタル庁を名乗り、カードや電子証明書の更新を理由に偽サイトへ誘導するメールが確認されています。不審なリンクを開かず、個人情報を入力しないでください。更新案内は郵送されるため、詳細は市公式へ。",
+      "publishedOn": "2026-12-03",
+      "checkedOn": "2026-12-08",
+      "sourceName": "印西市公式ホームページ",
+      "sourceUrl": "https://www.city.inzai.lg.jp/0000023010.html",
+      "rightsUrl": "https://www.city.inzai.lg.jp/site_policy/0000000024.html",
+      "rightsBasis": "市公式のリンクは出典明示により原則自由。注意喚起の事実と対策の要点を独自に記述し、原文・画像等を転載しない。"
+    },
+    {
+      "id": "abiko-tea-event-20270320",
+      "category": "イベント・お祭り",
+      "town": "我孫子市",
+      "title": "旧井上家住宅で春のお茶会",
+      "summary": "2027年3月20日10時～14時30分に開催予定。椅子とテーブルを使用する茶会で、全4回、各回15人・予約先着順。1人500円。申込は3月4日9時から18日まで。掲載料金は調査時点の参考情報です。実際の料金・利用条件は、ご利用前に施設・主催者へ直接ご確認ください。",
+      "publishedOn": "2026-12-04",
+      "checkedOn": "2026-12-08",
+      "startsOn": "2027-03-20",
+      "endsOn": "2027-03-20",
+      "place": "旧井上家住宅 母屋",
+      "sourceName": "我孫子市公式ホームページ",
+      "sourceUrl": "https://www.city.abiko.chiba.jp/event/shiseki_bunkazai/inoueke/event_info/ochakai202703.html",
+      "rightsUrl": "https://www.city.abiko.chiba.jp/site_joho/site_policy.html",
+      "rightsBasis": "我孫子市は個別ページへのリンクを認め、出典表示を求める。日程・人数・費用など事実のみ独自に記述し、本文・写真・図表を転載しない。"
+    },
+    {
+      "id": "narita-newyear-arts-20270101",
+      "category": "イベント・お祭り",
+      "town": "成田市",
+      "title": "新春書道・華道展と盆栽展",
+      "summary": "2027年1月1日～11日、成田市文化芸術センターで開催予定。10時～17時、書道・華道展の最終日と華道展の6日は16時まで。入場無料。掲載料金は調査時点の参考情報です。実際の料金・利用条件は、ご利用前に施設・主催者へ直接ご確認ください。",
+      "publishedOn": "2026-12-05",
+      "checkedOn": "2026-12-08",
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-01-11",
+      "place": "成田市文化芸術センター",
+      "sourceName": "成田市公式ホームページ",
+      "sourceUrl": "https://www.city.narita.chiba.jp/bunka_sports/page205900_00120.html",
+      "rightsUrl": "https://www.city.narita.chiba.jp/help/page268100.html",
+      "rightsBasis": "成田市はリンクを原則自由とし個別ページも禁止していない。出典を示し、開催日・場所・時間・料金の事実を独自記述。原文・作品画像等は転載しない。"
     }
   ]
 }
