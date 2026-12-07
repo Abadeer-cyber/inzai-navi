@@ -83,8 +83,7 @@ status();enable();
     const extra=el('p',NOTICE+' '+TRANSFER+' 計測を停止・再開するにはアクセス解析設定をご利用ください。 ');extra.append(link('提供元の方針',POLICY),document.createTextNode(' ／ '),link('収集情報',DETAILS));p.after(extra);break;
    }}
   });
-  document.querySelectorAll('.release100').forEach(n=>n.append(controls(false)));
-  if(updates){const top=document.querySelector('main h1');if(top)top.after(controls(false))}
+  // Basic analytics controls remain in the existing lower-page settings only.
   status();
   if(!production()||!enabled()||document.querySelector('script[data-inzai-basic-beacon]'))return;
   // Cloudflare manual snippet: keep the canonical URL and site-token data attribute.
