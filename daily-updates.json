@@ -48,18 +48,17 @@
     {
       "town": "印西市",
       "publishedOn": "2026-12-07",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "id": "inzai-nexus-store-20261202",
       "category": "地域ニュース",
       "title": "印西ネクサスが活動用品のオンライン販売を開始",
-      "summary": "アーシャルデザインの12月7日発表によると、印西NEXUSは12月2日から所属クラブの保護者・指導者向けにTシャツの販売を開始。b+アプリ内で注文・決済が可能。購入は任意。",
+      "summary": "印西ネクサスが団体のシャツをアプリ内で販売している。発表資料内に異なる販売開始日の記載があるため、開始日は特定しない。",
       "publishedTime": "12:00",
-      "occurredOn": "2026-12-02",
       "place": "印西市の地域クラブ／b+アプリ",
       "sourceName": "アーシャルデザイン発表（PR TIMES）",
       "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000169.000036999.html",
       "rightsUrl": "https://prtimes.jp/main/html/kiyaku",
-      "rightsBasis": "一般規約の情報取得の範囲で確認した開始日・購入対象等の単なる事実を独自記述。企業コンテンツの文章、画像、表、宣伝表現は転載しない。文化庁の著作物の考え方を確認。"
+      "rightsBasis": "発表元の利用条件を参照し、販売の事実のみを独自の短文で紹介。原文・写真は転載しない。"
     },
     {
       "town": "印西市",
@@ -272,6 +271,68 @@
       "sourceUrl": "https://www.city.ryugasaki.ibaraki.jp/kyoiku/kyoiku/kyoikuiinkai/kyoiku/tetsuduki/kawarashirshoutougou.html",
       "rightsUrl": "https://www.city.ryugasaki.ibaraki.jp/aboutsite/menseki.html",
       "rightsBasis": "市のサイト方針ではリンクは原則自由で、記事紹介時は市公式ホームページの出典表示を求めている。学校名・方針策定月・統合予定月を独自に記述し、原文・PDF・画像は転載しない。"
+    },
+    {
+      "id": "inzai-papa-session4-20261219",
+      "town": "印西市",
+      "category": "子育て情報",
+      "title": "印西市パパ講座の第4回は12月19日",
+      "summary": "育児をテーマとする単回受講の申込期限は12月14日。開催は14時30分から16時30分まで。",
+      "place": "コスモスパレットⅠ 講座室1・2",
+      "publishedOn": "2026-12-08",
+      "checkedOn": "2026-12-08",
+      "sourceUrl": "https://www.city.inzai.lg.jp/kosodatenavi/0000022441.html",
+      "sourceName": "印西市公式ホームページ",
+      "rightsUrl": "https://www.city.inzai.lg.jp/site_policy/0000000024.html",
+      "rightsBasis": "市のリンク条件に従い、出典を明示。日時・会場などの事実を独自に要約し、原文・添付資料・写真は転載しない。",
+      "startsOn": "2026-12-19",
+      "endsOn": "2026-12-19"
+    },
+    {
+      "id": "inzai-afterschool-makinohara-20261207",
+      "town": "印西市",
+      "category": "子育て情報",
+      "title": "牧の原小学校のアフタースクール利用案内",
+      "summary": "牧の原小学校の保護者説明会資料と申請書を市が案内。2027年1月からの利用は当初の期限後も随時申請できる。",
+      "place": "牧の原小学校体育館（説明会）",
+      "publishedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
+      "sourceUrl": "https://www.city.inzai.lg.jp/0000022755.html",
+      "sourceName": "印西市公式ホームページ",
+      "rightsUrl": "https://www.city.inzai.lg.jp/site_policy/0000000024.html",
+      "rightsBasis": "市のリンク条件に従い、出典を明示。日時・会場などの事実を独自に要約し、原文・添付資料・写真は転載しない。",
+      "occurredOn": "2026-11-08"
+    },
+    {
+      "id": "inzai-afterschool-takino-20261207",
+      "town": "印西市",
+      "category": "子育て情報",
+      "title": "滝野小学校のアフタースクール利用案内",
+      "summary": "滝野小学校の保護者説明会資料と申請書を市が案内。2027年1月からの利用は当初の期限後も随時申請できる。",
+      "place": "滝野小学校体育館（説明会）",
+      "publishedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
+      "sourceUrl": "https://www.city.inzai.lg.jp/0000022753.html",
+      "sourceName": "印西市公式ホームページ",
+      "rightsUrl": "https://www.city.inzai.lg.jp/site_policy/0000000024.html",
+      "rightsBasis": "市のリンク条件に従い、出典を明示。日時・会場などの事実を独自に要約し、原文・添付資料・写真は転載しない。",
+      "occurredOn": "2026-11-01"
+    },
+    {
+      "id": "inzai-education-meeting-20261218",
+      "town": "印西市",
+      "category": "行政・公共施設",
+      "title": "12月18日に総合教育会議を開催",
+      "summary": "公民館のこれからをテーマとする公開講演を予定。午前9時開始、傍聴は先着20人。",
+      "place": "印西市役所 大会議室",
+      "publishedOn": "2026-12-04",
+      "checkedOn": "2026-12-08",
+      "sourceUrl": "https://www.city.inzai.lg.jp/0000022934.html",
+      "sourceName": "印西市公式ホームページ",
+      "rightsUrl": "https://www.city.inzai.lg.jp/site_policy/0000000024.html",
+      "rightsBasis": "市のリンク条件に従い、出典を明示。日時・会場などの事実を独自に要約し、原文・添付資料・写真は転載しない。",
+      "startsOn": "2026-12-18",
+      "endsOn": "2026-12-18"
     }
   ]
 }
