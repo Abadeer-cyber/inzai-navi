@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "review-add-template",
+  "date": "2026-12-08",
+  "expectedCount": 4978,
+  "operations": [
+    {
+      "op": "add",
+      "id": "replace-with-unique-id",
+      "group": "main",
+      "record": {
+        "id": "replace-with-unique-id",
+        "title": "公式確認した施設名に置換",
+        "cat": "公共施設",
+        "area": "印西市",
+        "place": "公式確認した所在地に置換",
+        "desc": "公式確認した内容に置換",
+        "url": "https://example.invalid/replace",
+        "type": "spot",
+        "icon": "",
+        "groups": {
+          "public": [
+            "市役所・支所・出張所"
+          ]
+        },
+        "sourceLabel": "公式情報",
+        "mapQuery": "公式確認した施設名に置換 公式確認した所在地に置換",
+        "addressKnown": true
+      },
+      "status": "確認済みの内容に置換",
+      "noOpen": true,
+      "evidence": [
+        {
+          "url": "https://example.invalid/replace",
+          "kind": "government",
+          "publisher": "発行元に置換",
+          "checked": "2026-12-08",
+          "reviewed": false,
+          "supports": [
+            "record"
+          ]
+        }
+      ]
+    }
+  ]
+}

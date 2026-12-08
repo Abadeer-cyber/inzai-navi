@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: baseline: 2,796 + 2,165 + 17 = 4,978, eight/two count labels
+ok 1 - baseline: 2,796 + 2,165 + 17 = 4,978, eight/two count labels
+  ---
+  duration_ms: 67.624877
+  type: 'test'
+  ...
+# Subtest: update and add: 4,979, all existing IDs preserved; untouched records and analytics maintained
+ok 2 - update and add: 4,979, all existing IDs preserved; untouched records and analytics maintained
+  ---
+  duration_ms: 373.28943
+  type: 'test'
+  ...
+# Subtest: second update from 4,979 and exact replay are safe
+ok 3 - second update from 4,979 and exact replay are safe
+  ---
+  duration_ms: 472.970547
+  type: 'test'
+  ...
+# Subtest: reused update ID with different content rejected
+ok 4 - reused update ID with different content rejected
+  ---
+  duration_ms: 230.588189
+  type: 'test'
+  ...
+# Subtest: ledger without corresponding data rejected
+ok 5 - ledger without corresponding data rejected
+  ---
+  duration_ms: 241.382617
+  type: 'test'
+  ...
+# Subtest: duplicate existing ID rejected, including PR22 ID
+ok 6 - duplicate existing ID rejected, including PR22 ID
+  ---
+  duration_ms: 68.281236
+  type: 'test'
+  ...
+# Subtest: duplicate normalized title and address under another ID rejected
+ok 7 - duplicate normalized title and address under another ID rejected
+  ---
+  duration_ms: 67.114247
+  type: 'test'
+  ...
+# Subtest: existing duplicate groups are reported, not silently removed
+ok 8 - existing duplicate groups are reported, not silently removed
+  ---
+  duration_ms: 256.26614
+  type: 'test'
+  ...
+# Subtest: stale hash and stale count fail
+ok 9 - stale hash and stale count fail
+  ---
+  duration_ms: 173.347178
+  type: 'test'
+  ...
+# Subtest: mirror count drift blocks update
+ok 10 - mirror count drift blocks update
+  ---
+  duration_ms: 87.528618
+  type: 'test'
+  ...
+# Subtest: price correction changes bucket, recalculates both summaries and adds notice
+ok 11 - price correction changes bucket, recalculates both summaries and adds notice
+  ---
+  duration_ms: 167.135277
+  type: 'test'
+  ...
+# Subtest: fee evidence absent / fee label mismatch / unknown with numbers rejected
+ok 12 - fee evidence absent / fee label mismatch / unknown with numbers rejected
+  ---
+  duration_ms: 188.956083
+  type: 'test'
+  ...
+# Subtest: description fee requires explicit support and notice
+ok 13 - description fee requires explicit support and notice
+  ---
+  duration_ms: 197.625115
+  type: 'test'
+  ...
+# Subtest: unreviewed, aggregator, insecure, and non-government domain rejected
+ok 14 - unreviewed, aggregator, insecure, and non-government domain rejected
+  ---
+  duration_ms: 195.237562
+  type: 'test'
+  ...
+# Subtest: future, invalid date, mobile, and delete rejected
+ok 15 - future, invalid date, mobile, and delete rejected
+  ---
+  duration_ms: 211.789121
+  type: 'test'
+  ...
+# Subtest: tampered count label or duplicated data ID rejected
+ok 16 - tampered count label or duplicated data ID rejected
+  ---
+  duration_ms: 44.310191
+  type: 'test'
+  ...
+# Subtest: CLI dry-run never changes input; output directory has paired files and ledger; no overwrites
+ok 17 - CLI dry-run never changes input; output directory has paired files and ledger; no overwrites
+  ---
+  duration_ms: 1412.970582
+  type: 'test'
+  ...
+# Subtest: previously added card is rewritten without a duplicate and ledger advances
+ok 18 - previously added card is rewritten without a duplicate and ledger advances
+  ---
+  duration_ms: 361.924228
+  type: 'test'
+  ...
+# Subtest: new facility with verified price gets general card and separate price bucket card
+ok 19 - new facility with verified price gets general card and separate price bucket card
+  ---
+  duration_ms: 214.192133
+  type: 'test'
+  ...
+# Subtest: unknown price has no numeric amounts and moves to unknown bucket
+ok 20 - unknown price has no numeric amounts and moves to unknown bucket
+  ---
+  duration_ms: 243.058869
+  type: 'test'
+  ...
+# Subtest: address change requires explicit map query, and updates both legacy mirrors
+ok 21 - address change requires explicit map query, and updates both legacy mirrors
+  ---
+  duration_ms: 296.844453
+  type: 'test'
+  ...
+# Subtest: malformed static price section and missing dynamic notice hook rejected
+ok 22 - malformed static price section and missing dynamic notice hook rejected
+  ---
+  duration_ms: 49.687558
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5725.041954
