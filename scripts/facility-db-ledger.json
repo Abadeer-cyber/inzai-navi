@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "facility-update-20261208-municipal",
+      "hash": "f0c4c42523b3cc52279aeb2aa4a970d3a119fa3017a3d4bc3fd19479e594f1cc",
+      "date": "2026-12-08",
+      "before": 4978,
+      "after": 4979,
+      "records": [
+        {
+          "id": "inzai-public-kioroshi-history-center",
+          "afterHash": "ebbae4b0cb04b53e58d8dca119f61bc064f257b667cc9fc0d127ac89cc119ad8"
+        },
+        {
+          "id": "v14-c223238b7a28",
+          "afterHash": "d37022ec7254fbf3feaff29513940e830697821aa5928b14d89e4d54905ee5e5"
+        },
+        {
+          "id": "v20-016",
+          "afterHash": "41d40b896090732ee2e29dea3e7f7b58de410ee7f81878f232e45a836b317ccc"
+        },
+        {
+          "id": "v09-001",
+          "afterHash": "53c0fe7ef23f661a0e9acab1e7a4e69d8938de35f878c0ab1585a8cc3bdb9927"
+        }
+      ]
+    }
+  ]
+}
