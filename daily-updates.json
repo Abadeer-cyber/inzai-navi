@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-09",
   "entries": [
     {
       "id": "narita-market-20261228",
@@ -333,6 +333,83 @@
       "rightsBasis": "市のリンク条件に従い、出典を明示。日時・会場などの事実を独自に要約し、原文・添付資料・写真は転載しない。",
       "startsOn": "2026-12-18",
       "endsOn": "2026-12-18"
+    },
+    {
+      "town": "我孫子市",
+      "checkedOn": "2026-12-09",
+      "sourceName": "我孫子市公式ホームページ",
+      "rightsUrl": "https://www.city.abiko.chiba.jp/site_joho/site_policy.html",
+      "rightsBasis": "市公式サイトは個別ページへのリンク可。出典を明示し、日付・場所等の事実を独自記述。文書・写真は転載しない。",
+      "id": "abiko-kohoku-fire-station-20261111",
+      "category": "行政・公共施設",
+      "title": "湖北消防署の運用開始と所在地",
+      "summary": "湖北消防署は2026年11月11日に運用開始。所在地は我孫子市中里449番地の1。市は12月8日に開署案内を更新しました。",
+      "publishedOn": "2026-12-08",
+      "occurredOn": "2026-11-11",
+      "place": "我孫子市中里449番地の1",
+      "sourceUrl": "https://www.city.abiko.chiba.jp/anshin/shobou_kyukyu/fd_news/kohokukaisyo.html"
+    },
+    {
+      "town": "我孫子市",
+      "checkedOn": "2026-12-09",
+      "sourceName": "我孫子市公式ホームページ",
+      "rightsUrl": "https://www.city.abiko.chiba.jp/site_joho/site_policy.html",
+      "rightsBasis": "市公式サイトは個別ページへのリンク可。出典を明示し、日付・場所等の事実を独自記述。文書・写真は転載しない。",
+      "id": "abiko-puppet-theater-20261212",
+      "category": "イベント・お祭り",
+      "title": "子ども向け人形劇公演を12月12日に開催",
+      "summary": "12月12日10時30分と14時に、湖北地区公民館で人形劇を上演予定。各回80分、1人1,200円。3歳以下も席を使う場合は有料。前売りは12月11日まで、売切れ次第終了。掲載料金は調査時点の参考情報です。実際の料金・利用条件は、ご利用前に施設・主催者へ直接ご確認ください。",
+      "publishedOn": "2026-12-08",
+      "startsOn": "2026-12-12",
+      "endsOn": "2026-12-12",
+      "place": "湖北地区公民館（我孫子市中里81番地の3）",
+      "sourceUrl": "https://www.city.abiko.chiba.jp/event/culture_art/kodomoevent/r9kobutai.html"
+    },
+    {
+      "town": "龍ケ崎市",
+      "checkedOn": "2026-12-09",
+      "sourceName": "出典元：龍ケ崎市公式ホームページ",
+      "rightsUrl": "https://www.city.ryugasaki.ibaraki.jp/aboutsite/menseki.html",
+      "rightsBasis": "市のリンク方針は原則自由。指定の出典表記を付し、日付・場所等の事実を独自記述。文書・画像は転載しない。",
+      "id": "ryugasaki-youth-points-deadline-20270129",
+      "category": "行政・公共施設",
+      "title": "若者世代くらし応援ポイントの利用期限",
+      "summary": "19歳から39歳の対象者向け電子商品券の受取期限は2027年1月28日、利用期限は翌29日。期限後は使えず、残額の返金もありません。12月7日更新の案内で、返送された通知の窓口受取についても案内しています。",
+      "publishedOn": "2026-12-07",
+      "endsOn": "2027-01-29",
+      "sourceUrl": "https://www.city.ryugasaki.ibaraki.jp/kurashi/R8-bukkadaka/digitalpoints.html"
+    },
+    {
+      "town": "龍ケ崎市",
+      "checkedOn": "2026-12-09",
+      "sourceName": "出典元：龍ケ崎市公式ホームページ",
+      "rightsUrl": "https://www.city.ryugasaki.ibaraki.jp/aboutsite/menseki.html",
+      "rightsBasis": "市のリンク方針は原則自由。指定の出典表記を付し、日付・場所等の事実を独自記述。文書・画像は転載しない。",
+      "id": "ryugasaki-climbing-20270213",
+      "category": "イベント・お祭り",
+      "title": "小中学生対象のスポーツクライミング大会",
+      "summary": "2027年2月13日開催予定。小学3年から中学3年までの男女別競技で定員170名。申込みは12月11日17時から1月31日17時まで、定員に達し次第終了。観覧は無料で、上履き持参。出場料は公式で確認。掲載料金は調査時点の参考情報です。実際の料金・利用条件は、ご利用前に施設・主催者へ直接ご確認ください。",
+      "publishedOn": "2026-12-04",
+      "startsOn": "2027-02-13",
+      "endsOn": "2027-02-13",
+      "place": "ニューライフアリーナ龍ケ崎",
+      "sourceUrl": "https://www.city.ryugasaki.ibaraki.jp/kyoiku/supotsu/climbing-city/2027akiyosdream.html"
+    },
+    {
+      "town": "龍ケ崎市",
+      "checkedOn": "2026-12-09",
+      "sourceName": "出典元：龍ケ崎市公式ホームページ",
+      "rightsUrl": "https://www.city.ryugasaki.ibaraki.jp/aboutsite/menseki.html",
+      "rightsBasis": "市のリンク方針は原則自由。指定の出典表記を付し、日付・場所等の事実を独自記述。文書・画像は転載しない。",
+      "id": "ryugasaki-relay-marathon-20270313",
+      "category": "イベント・お祭り",
+      "title": "龍ケ崎リレーマラソン大会2027",
+      "summary": "2027年3月13日9時から、3時間耐久リレー、親子ラン、ジュニアランを開催予定。12月4日に未就学児向けの企画等の案内を更新。申込条件・参加費は市公式で確認。荒天等で中止の場合があります。",
+      "publishedOn": "2026-12-04",
+      "startsOn": "2027-03-13",
+      "endsOn": "2027-03-13",
+      "place": "AIメカテックフィールド龍ケ崎",
+      "sourceUrl": "https://www.city.ryugasaki.ibaraki.jp/kyoiku/supotsu/relaymarathon/relaymarathon-1.html"
     }
   ]
 }
