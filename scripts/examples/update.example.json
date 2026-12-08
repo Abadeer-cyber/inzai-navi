@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "review-20261208-template",
+  "date": "2026-12-08",
+  "expectedCount": 4978,
+  "operations": [
+    {
+      "op": "update",
+      "id": "v14-f219a0e69014",
+      "expectHash": "3a9d3fa9b51dc2945fad4d365cc72db7d8e5cf5b68b2a11a1ff22c775bddbbfe",
+      "set": {
+        "desc": "受付：平日・第1、第3土曜9:00～16:30（日曜・祝日・年末年始を除く）。土曜は住民票・印鑑登録等に対応。転入・転出・転居届や電子証明書の更新は不可。旅券窓口は2026年12月25日16:30終了、2027年1月4日から牧の原出張所へ移管予定。"
+      },
+      "mirrors": {
+        "index": 0,
+        "browse": 2
+      },
+      "status": "窓口時間確認・旅券窓口移管予定",
+      "noOpen": true,
+      "evidence": [
+        {
+          "url": "https://www.city.inzai.lg.jp/0000018796.html",
+          "kind": "government",
+          "publisher": "印西市",
+          "checked": "2026-12-08",
+          "reviewed": false,
+          "supports": [
+            "record"
+          ]
+        }
+      ]
+    }
+  ]
+}
