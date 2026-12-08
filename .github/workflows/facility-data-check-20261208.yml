@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 4
       - name: Generate and verify both directories
         run: |
           set -euo pipefail
@@ -81,6 +83,41 @@ jobs:
           node /tmp/facility-data-20261208.cjs
           git diff --check
           test "$(git diff --name-only)" = "$(printf 'browse.html\nindex.html')"
+      - name: Smoke-test both views at iPhone width
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          trap 'rm -f _facility_normal_test.html _facility_simple_test.html' EXIT
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          python3 - <<'PY'
+          from pathlib import Path
+          tests={
+            'index.html': """
+            const pane=document.createElement('section');
+            document.body.append(pane);
+            facility75Mount(pane,'all','銀だこハイボール酒場 柏西口店');
+            ok=pane.textContent.includes('銀だこハイボール酒場 柏西口店') && pane.textContent.includes('4,978');
+            """,
+            'browse.html': """
+            const card=document.querySelector('[data-audit36-id="daily26-20261208-gindaco-kashiwa"]');
+            const cinema=document.querySelector('[data-l52id="v09-009"]');
+            ok=!!card?.textContent.includes('銀だこハイボール酒場 柏西口店') &&
+               !!cinema?.textContent.includes('2,000円') && !!cinema?.textContent.includes('1,000円');
+            """
+          }
+          for (path, script), tag in zip(tests.items(),('normal','simple')):
+            html=Path(path).read_text()
+            probe="""<script>window.addEventListener('load', () => {
+            let ok=false; try {""" + script + """} catch (e) { console.error(e); }
+            document.documentElement.dataset.facilitySmoke=ok?'pass':'fail';
+            });</script>"""
+            Path('_facility_'+tag+'_test.html').write_text(html+probe)
+          PY
+          for view in normal simple; do
+            timeout 50 "$CHROME" --headless --disable-gpu --no-sandbox --window-size=393,852 --allow-file-access-from-files --dump-dom "file://$PWD/_facility_${view}_test.html" >"/tmp/${view}-facility-dom" 2>/dev/null
+            grep -qa 'data-facility-smoke="pass"' "/tmp/${view}-facility-dom"
+            echo "BROWSER PASS: $view"
+          done
       - name: Save data-only commit on review branch
         run: |
           set -euo pipefail
