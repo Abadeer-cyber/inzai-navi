@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-09",
+  "updatedOn": "2026-12-10",
   "entries": [
     {
       "id": "narita-market-20261228",
@@ -486,6 +486,54 @@
       "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000568.000159118.html",
       "rightsUrl": "https://prtimes.jp/main/html/kiyaku",
       "rightsBasis": "一般公開された企業発表を出典として示し、店舗名・開店予定日・場所のみ独自に記載。リリース本文・画像は転載しない。"
+    },
+    {
+      "id": "abiko-teganuma-lantern-20261220",
+      "category": "イベント・お祭り",
+      "town": "我孫子市",
+      "title": "手賀沼ランタンのクリスマスイベント",
+      "summary": "12月20日14時30分～18時30分に開催予定。ランタンの一斉点灯・打ち上げは17時予定で、販売分は完売。当日販売はありません。ステージ企画や飲食出店あり。荒天中止、強風時は打ち上げ中止の場合あり。駐車場の混雑が見込まれるため公共交通機関の利用を推奨。",
+      "publishedOn": "2026-12-08",
+      "checkedOn": "2026-12-10",
+      "startsOn": "2026-12-20",
+      "endsOn": "2026-12-20",
+      "place": "水の館・手賀沼親水広場（我孫子市高野山新田193）",
+      "sourceName": "我孫子市公式ホームページ",
+      "sourceUrl": "https://www.city.abiko.chiba.jp/event/event_moyooshi/tegalantern.html",
+      "rightsUrl": "https://www.city.abiko.chiba.jp/site_joho/site_policy.html",
+      "rightsBasis": "市公式のリンク規定は個別ページへのテキストリンクを認める。市名を明記し、日程・場所・販売状況などの事実のみ独自記述。原文・画像・出演者一覧は転載しない。"
+    },
+    {
+      "id": "kashiwa-certificate-maintenance-20261227",
+      "category": "行政・公共施設",
+      "town": "柏市",
+      "title": "証明書のコンビニ交付サービス休止予定",
+      "summary": "12月27日、2027年1月10・11・24・31日、2月7・11・14・23日は終日休止予定。対象は住民票、印鑑・税・戸籍関係証明等。年末年始や戸籍関係のみの別日程もあるため、取得前に市公式で確認してください。",
+      "publishedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
+      "startsOn": "2026-12-27",
+      "endsOn": "2027-02-23",
+      "place": "柏市の証明書コンビニ交付サービス",
+      "sourceName": "柏市オフィシャルウェブサイト",
+      "sourceUrl": "https://www.city.kashiwa.lg.jp/shimin/todokede/conviniencestore/maintenance.html",
+      "rightsUrl": "https://www.city.kashiwa.lg.jp/toplink/about-web/link-copyright.html",
+      "rightsBasis": "市のリンク規定は個別HTMLページへのテキストリンクを許容する。市公式の名称を明記し、休止日と対象の事実を独自記述。表・原文・画像等を転載しない。"
+    },
+    {
+      "id": "narita-hatsumode-traffic-20261231",
+      "category": "鉄道・バス・道路情報",
+      "town": "成田市",
+      "title": "成田山周辺の初詣交通規制予定",
+      "summary": "成田市が年末年始の交通規制案内を更新。12月31日～2027年1月3日と、1月4日～31日の案内図が公表されています。混雑等により規制時間が変わる場合があります。区間・時間は出発前に市公式の案内を確認してください。",
+      "publishedOn": "2026-12-10",
+      "checkedOn": "2026-12-10",
+      "startsOn": "2026-12-31",
+      "endsOn": "2027-01-31",
+      "place": "成田山新勝寺周辺",
+      "sourceName": "成田市公式ホームページ",
+      "sourceUrl": "https://www.city.narita.chiba.jp/kanko/page0117_00099.html",
+      "rightsUrl": "https://www.city.narita.chiba.jp/help/page268100.html",
+      "rightsBasis": "市はリンクを原則自由とし個別ページも禁止していない。市公式の名称を明示し、規制案内の公表と対象期間の事実のみ独自記述。地図・原文・画像は転載しない。"
     }
   ]
 }
