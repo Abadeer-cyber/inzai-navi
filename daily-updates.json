@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-12",
+  "updatedOn": "2026-12-14",
   "entries": [
     {
       "id": "narita-market-20261228",
@@ -670,6 +670,96 @@
       "startsOn": "2027-01-09",
       "endsOn": "2027-01-09",
       "place": "龍ケ崎商店街大通り・大昭ホール龍ケ崎"
+    },
+    {
+      "id": "inzai-junior-overseas-20270816",
+      "town": "印西市",
+      "category": "子育て情報",
+      "title": "中学生の海外研修参加者を募集",
+      "summary": "2027年8月16日～23日にオーストラリアのメルボルン近郊で研修予定。2027年4月1日時点で市内在住の中学2・3年生が対象、募集20人。応募は2月19日正午まで。自己負担15万円のほか旅券取得等の費用は家庭負担。応募条件・選考方法は公式募集要項を確認。掲載料金は調査時点の参考情報です。実際の料金・利用条件は、ご利用前に施設・主催者へ直接ご確認ください。",
+      "publishedOn": "2026-12-14",
+      "startsOn": "2027-08-16",
+      "endsOn": "2027-08-23",
+      "sourceUrl": "https://www.city.inzai.lg.jp/0000023008.html",
+      "checkedOn": "2026-12-14",
+      "sourceName": "印西市公式ホームページ",
+      "rightsUrl": "https://www.city.inzai.lg.jp/site_policy/0000000024.html",
+      "rightsBasis": "市のサイト方針は出典明示によるリンクを原則自由とする。募集条件・日程などの事実を独自に記述し、文書・画像・添付資料の転載はしない。"
+    },
+    {
+      "id": "yachiyo-mayor-email-warning-20261212",
+      "town": "八千代市",
+      "category": "地域ニュース",
+      "title": "市長を装う不審なメールに注意",
+      "summary": "市が、市長名義でメッセージアプリのグループ作成や参加用コードの送付を要求するメールを確認。市や市長からの送信ではないと公表。返信・添付ファイルの開封・個人情報の送信は避け、不安な場合は警察に相談してください。",
+      "publishedOn": "2026-12-12",
+      "sourceUrl": "https://www.city.yachiyo.lg.jp/site/sityounoheya/89757.html",
+      "checkedOn": "2026-12-14",
+      "sourceName": "八千代市公式ホームページ",
+      "rightsUrl": "https://www.city.yachiyo.lg.jp/site/userguide/23802.html",
+      "rightsBasis": "市のサイト方針でリンクは原則自由。トップページ推奨を踏まえ、出典を明示した個別記事へのリンクと事実の独自記述に限定し、文書・画像を転載しない。"
+    },
+    {
+      "id": "yachiyo-learning-website-stop-20270105",
+      "town": "八千代市",
+      "category": "行政・公共施設",
+      "title": "生涯学習プラザの公式サイト一時停止予定",
+      "summary": "2027年1月5日8時30分から15時まで、電気設備の修繕に伴いセントラルスポーツ生涯学習プラザのサイトが閲覧できなくなる予定。終了時刻は変動する場合あり。施設そのものの休館を示す案内ではありません。",
+      "publishedOn": "2026-12-11",
+      "startsOn": "2027-01-05",
+      "endsOn": "2027-01-05",
+      "sourceUrl": "https://www.city.yachiyo.lg.jp/soshiki/64/89576.html",
+      "checkedOn": "2026-12-14",
+      "sourceName": "八千代市公式ホームページ",
+      "rightsUrl": "https://www.city.yachiyo.lg.jp/site/userguide/23802.html",
+      "rightsBasis": "市のサイト方針でリンクは原則自由。トップページ推奨を踏まえ、出典を明示した個別記事へのリンクと事実の独自記述に限定し、文書・画像を転載しない。"
+    },
+    {
+      "id": "narita-weather-safety-lecture-20270123",
+      "town": "成田市",
+      "category": "防災・気象情報",
+      "title": "防災気象情報を学ぶ市民向け講演会",
+      "summary": "2027年1月23日14時～15時30分に開催予定。定員100人、先着順、要申込。参加無料で申込期限は1月21日。最新の募集状況は市公式を確認。掲載料金は調査時点の参考情報です。実際の料金・利用条件は、ご利用前に施設・主催者へ直接ご確認ください。",
+      "publishedOn": "2026-12-11",
+      "startsOn": "2027-01-23",
+      "endsOn": "2027-01-23",
+      "noticeState": "啓発・予定",
+      "place": "成田市役所6階 大会議室",
+      "sourceUrl": "https://www.city.narita.chiba.jp/anshin/page1110_00060.html",
+      "checkedOn": "2026-12-14",
+      "sourceName": "成田市公式ホームページ",
+      "rightsUrl": "https://www.city.narita.chiba.jp/help/page268100.html",
+      "rightsBasis": "市のサイト方針はリンクを原則自由とし、個別ページへのリンクも規制していない。出典を明示し、日時・会場等の事実のみ独自に記述。文章・画像を転載しない。"
+    },
+    {
+      "id": "ryugasaki-adopt-supplies-20270401",
+      "town": "龍ケ崎市",
+      "category": "公園・レジャー",
+      "title": "公園などの美化活動への支給物品を拡充",
+      "summary": "2027年4月1日から公共施設里親制度の活動用品の支給対象を拡充予定。登録済み及び新規登録の団体・個人が対象。年1回の申出により活動用品が支給される。参加資格、申出方法は市公式案内を確認。",
+      "publishedOn": "2026-12-11",
+      "startsOn": "2027-04-01",
+      "sourceUrl": "https://www.city.ryugasaki.ibaraki.jp/kurashi/shimin/shimin/satooya/satooya.html",
+      "checkedOn": "2026-12-14",
+      "sourceName": "龍ケ崎市公式ホームページ",
+      "rightsUrl": "https://www.city.ryugasaki.ibaraki.jp/aboutsite/menseki.html",
+      "rightsBasis": "市のサイト方針はリンクを原則自由とする。指定の出典名を表示し、制度の適用日・対象などの事実のみ独自記述。文書・画像を転載しない。"
+    },
+    {
+      "id": "narita-fire-review-20270207",
+      "town": "成田市",
+      "category": "イベント・お祭り",
+      "title": "2月7日に消防出初式を開催予定",
+      "summary": "2027年2月7日10時から、消防の式典や演奏、車両展示などを予定。荒天の場合は中止。来場者の駐車場はイオンモール成田を利用するよう市が案内。最新の開催状況は市公式を確認。",
+      "publishedOn": "2026-12-14",
+      "startsOn": "2027-02-07",
+      "endsOn": "2027-02-07",
+      "place": "成田国際文化会館 駐車場",
+      "sourceUrl": "https://www.city.narita.chiba.jp/anshin/page220200_00006.html",
+      "checkedOn": "2026-12-14",
+      "sourceName": "成田市公式ホームページ",
+      "rightsUrl": "https://www.city.narita.chiba.jp/help/page268100.html",
+      "rightsBasis": "市のサイト方針はリンクを原則自由とし、個別ページへのリンクも規制していない。出典を明示し、日時・会場等の事実のみ独自に記述。文章・画像を転載しない。"
     }
   ]
 }
